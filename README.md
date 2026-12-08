@@ -346,6 +346,7 @@ let pistaEstado = [1, 0, 0]; // tantos 0 como pistas extra tras la primera
 | 2028-08-23 | Sigue la letra | Hijo de la luna (Mecano) | Hijo_de_la_luna.mp3 | N/A | PDTE |
 | 2028-08-24 | Adivina el cuadro | BESO / MAJA DESNUDA / MADAME X | beso_hd.jpg, maja_desnuda_hd.jpg, madame_x_hd.jpg | N/A | PDTE |
 | 2028-08-26 | Minijuego (Las Jarras de Agua) | N/A | N/A | N/A | PDTE |
+| 2028-08-27 | Ingenio — Relojes | ATILA | Alex_20260822.jpg | Alex | PDTE |
 | 2028-08-28 | Simón Dice | N/A | salram_off_*.png / salram_on_*.png | Enric, Nieves, Ariadna y Alex | PDTE |
 | 2028-08-29 | Acertijos y adivinanzas - El carnicero | CARNE | Cris_20100317.png | Cristina | PDTE |
 | 2028-08-30 | Cultura: iniciales de famosos | MALLORCA | Lugar10_01.jpg .. Lugar10_08.jpg | Ajenos | PDTE |
