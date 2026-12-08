@@ -416,11 +416,12 @@ const IMG_VISUAL = '../media/Biblioteca_visual.webp';
 const IMG_AZUL   = '../media/Enric_20260802.webp';      // figura
 const IMG_ROJO   = '../media/EstanteriaLibros.webp';    // estanterías
 
-// Clasificación por canal dominante (tolerante a la compresión JPG)
+// El clickmap solo tiene 3 colores: rojo, blanco y azul.
+// Rojo → estanterías · Blanco → imagen principal · cualquier otro (azul) → figura.
 function clasificarPixel(r, g, b) {
   if (r > g + 80 && r > b + 80) return 'rojo';
-  if (b > r + 80 && b > g + 30) return 'azul';
-  return 'blanco';
+  if (r > 170 && g > 170 && b > 170) return 'blanco';
+  return 'azul';
 }
 
 const retoImg = document.getElementById('reto-img');
