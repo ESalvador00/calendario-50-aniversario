@@ -112,6 +112,7 @@
     .overlay-msg{font-size:.9rem;font-style:italic;color:rgba(250,246,238,.6);}
     .zoom-ctrl{position:absolute;right:.6rem;bottom:.6rem;z-index:6;display:flex;gap:.4rem;}
     .zoom-btn{width:34px;height:34px;border-radius:50%;background:rgba(26,20,16,.75);border:1px solid rgba(201,168,76,.4);color:var(--gold-light);font-size:1.2rem;line-height:1;cursor:pointer;transition:background .2s;}
+    .zoom-btn#btn-mute{font-size:.95rem;}
     .zoom-btn:hover{background:rgba(201,168,76,.25);}
     .pausa-badge{display:none;position:absolute;left:.6rem;bottom:.6rem;z-index:6;padding:.3rem .7rem;background:rgba(26,20,16,.8);border:1px solid rgba(201,168,76,.4);border-radius:2px;font-size:.75rem;letter-spacing:.1em;color:var(--gold-light);pointer-events:none;}
     .pausa-badge.visible{display:block;}
@@ -149,6 +150,7 @@
           </div>
           <div class="pausa-badge" id="pausa-badge">⏸ Pausado · toca para continuar</div>
           <div class="zoom-ctrl">
+            <button class="zoom-btn" id="btn-mute" title="Silenciar" aria-label="Silenciar">🔊</button>
             <button class="zoom-btn" id="zoom-out" title="Alejar" aria-label="Alejar">−</button>
             <button class="zoom-btn" id="zoom-in"  title="Acercar" aria-label="Acercar">+</button>
           </div>
@@ -362,11 +364,11 @@ popupError.addEventListener('click', e => {
 
 // ── Bolitas de pistas ──────────────────────────────────────
 const PISTAS = [
-  'PDTE — Pista 1 (provisional)',
-  'PDTE — Pista 2 (provisional)',
-  'PDTE — Pista 3 (provisional)',
-  'PDTE — Pista 4 (provisional)',
-  'PDTE — Pista 5 (provisional)',
+  'Sí, estás muy guapa, pero en esta ocasión lo importante ocurre al otro lado de la ventana. Recuerda que puedes hacer zoom (+/-) y pausar la secuencia.',
+  'En una tormenta normal primero ves el relámpago y después oyes el trueno. Pero en esta ocurre justo al revés... ¡Qué curioso!',
+  'Los relámpagos iluminan el bosque y, con cada destello, uno de los árboles parece querer decirte algo. Pero no te despistes: ¡si parpadeas, te lo pierdes!',
+  'Una letra distinta en cada tronco. Tendrás que estar muy atenta, pausar la secuencia y hacer zoom si es necesario.',
+  'Cinco árboles, cinco letras escondidas, un apellido y un bucle infinito... Recoge las letras de izquierda a derecha y descubre quién se esconde en este bosque.',
 ];
 
 const dotIds      = ['pista-1','pista-2','pista-3','pista-4','pista-5'];
@@ -423,8 +425,10 @@ const CONFIG = {
   // ── Orden de las letras (cada una = un rayo). Se repite en bucle. ──
   secuencia: ['T', 'E', 'S', 'L', 'A'],   // archivo: Nieves_20250510_<letra>.webp
   // ── Tiempos ──
-  espera:    6,                  // s en Back entre rayos
-  variacion: 2,                  // ± s aleatorios sobre la espera
+  // Tiempo entre el final de un rayo y el siguiente, aleatorio en [min, max] (s).
+  // Incluye el adelanto del trueno (el trueno suena dentro de este intervalo).
+  esperaMin: 3,
+  esperaMax: 7,
   // Rayo: duraciones en ms alternando [visible, apagado, visible, ...].
   // Debe acabar en visible. Letra visible = 100 + 150 = 250 ms; parpadeo 60 ms.
   // Para un rayo sin parpadeo: [250]
@@ -434,18 +438,24 @@ const CONFIG = {
   frontBrillo: 1.3,              // brightness durante el rayo (1 = sin efecto)
   frontSube:   60,               // ms que tarda en subir el brillo (rápido)
   frontBaja:   350,              // ms que tarda en bajar (más lento)
+  // ── Audio ──
+  audioViento:  'Nieves_20250510_viento.mp3',   // en bucle mientras la secuencia corre
+  audioTrueno:  'Nieves_20250510_trueno.mp3',   // suena ANTES de cada rayo
+  volViento:    0.5,             // 0 a 1
+  volTrueno:    1,               // 0 a 1
+  truenoAdelanto: 1500,          // ms que el trueno empieza antes de que aparezca el rayo
   // ── Zoom ──
   zoomMin: 1, zoomMax: 4, zoomPaso: 1.25, zoomRueda: 1.15,
 };
 
 /**
- * Se llama en CADA rayo, justo cuando aparece la letra.
- * Aquí se conectará más adelante el sonido del trueno.
+ * Se llama en CADA rayo, justo cuando aparece la letra
+ * (el trueno ya ha empezado a sonar CONFIG.truenoAdelanto ms antes).
  * @param {number} indice  número de rayo desde el inicio (0, 1, 2, ...)
  * @param {string} letra   letra del rayo ('T','E','S','L','A')
  */
 function onFlash(indice, letra) {
-  // TODO: sonido del trueno
+  // Gancho libre para efectos extra sincronizados con el rayo.
 }
 
 const $ = id => document.getElementById(id);
@@ -460,6 +470,16 @@ const badgePausa= $('pausa-badge');
 const letterEls = {};
 
 const urlDe = nombre => CONFIG.carpeta + CONFIG.prefijo + nombre + CONFIG.ext;
+
+// ── Audio (si un archivo falta, la escena sigue sin sonido) ──
+const viento = new Audio(CONFIG.carpeta + CONFIG.audioViento);
+viento.loop = true; viento.preload = 'auto'; viento.volume = CONFIG.volViento;
+const trueno = new Audio(CONFIG.carpeta + CONFIG.audioTrueno);
+trueno.preload = 'auto'; trueno.volume = CONFIG.volTrueno;
+let truenoSonando = false;       // para reanudarlo tras una pausa
+const sonar = a => { const p = a.play(); if (p && p.catch) p.catch(() => {}); };
+function sonarTrueno() { trueno.currentTime = 0; truenoSonando = true; sonar(trueno); }
+trueno.addEventListener('ended', () => { truenoSonando = false; });
 
 // ── Precarga ───────────────────────────────────────────────
 const nombresImg = [CONFIG.capaFront, CONFIG.capaBack, ...new Set(CONFIG.secuencia)];
@@ -527,8 +547,13 @@ function setFront(luz) {
 // ── Secuencia: Back (espera) → rayo con letra → Back → ... ──
 let indiceRayo = 0;
 function esperar() {
-  const s = CONFIG.espera + (Math.random() * 2 - 1) * CONFIG.variacion;
-  programar(Math.max(0, s * 1000), lanzarRayo);
+  const total = (CONFIG.esperaMin + Math.random() * (CONFIG.esperaMax - CONFIG.esperaMin)) * 1000;
+  programar(Math.max(0, total - CONFIG.truenoAdelanto), anunciarRayo);
+}
+// Primero suena el trueno (aviso)... y tras el adelanto aparece el rayo.
+function anunciarRayo() {
+  sonarTrueno();
+  programar(CONFIG.truenoAdelanto, lanzarRayo);
 }
 function lanzarRayo() {
   const letra = CONFIG.secuencia[indiceRayo % CONFIG.secuencia.length];
@@ -556,6 +581,8 @@ let iniciada = false, pausaUsuario = false, pausaOculta = false;
 function aplicarEstado() {
   const corre = iniciada && !pausaUsuario && !pausaOculta;
   corre ? reanudarTimer() : pausarTimer();
+  if (corre) { sonar(viento); if (truenoSonando) sonar(trueno); }
+  else { viento.pause(); trueno.pause(); }
   badgePausa.classList.toggle('visible', iniciada && pausaUsuario);
 }
 btnEmpezar.addEventListener('click', () => {
@@ -589,6 +616,11 @@ function centro() { return [viewport.clientWidth / 2, viewport.clientHeight / 2]
 $('zoom-in').addEventListener('click',  () => zoomEn(esc * CONFIG.zoomPaso, ...centro()));
 $('zoom-out').addEventListener('click', () => zoomEn(esc / CONFIG.zoomPaso, ...centro()));
 window.addEventListener('resize', aplicarZoom);
+$('btn-mute').addEventListener('click', () => {
+  const m = !viento.muted;
+  viento.muted = trueno.muted = m;
+  $('btn-mute').textContent = m ? '🔇' : '🔊';
+});
 
 viewport.addEventListener('wheel', e => {
   e.preventDefault();
