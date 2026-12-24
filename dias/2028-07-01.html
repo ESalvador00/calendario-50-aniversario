@@ -99,6 +99,7 @@
     }
 
     /* ── Escena "No pestañees" ── */
+    .wrap{width:100%;max-width:1600px;}   /* ancho completo: la escena se dimensiona sola (ver ajustarTamano) */
     .escena-wrap{position:relative;width:100%;}
     .escena-viewport{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid rgba(201,168,76,.12);border-radius:3px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;}
     .escena-stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform;}
@@ -134,7 +135,7 @@
 
     <div class="content-area">
       <!-- Escena animada "No pestañees" -->
-      <div style="width:100%;display:flex;flex-direction:column;">
+      <div id="escena-bloque" style="width:100%;display:flex;flex-direction:column;">
         <p class="foto-titulo">10 de mayo de 2025</p>
         <div class="escena-wrap">
           <div class="escena-viewport" id="escena-viewport">
@@ -468,6 +469,21 @@ const overlayMsg= $('overlay-msg');
 const btnEmpezar= $('btn-empezar');
 const badgePausa= $('pausa-badge');
 const letterEls = {};
+let ratioImg = 16 / 9;
+
+// ── Tamaño: la escena ocupa el máximo posible sin pasar del alto de pantalla ──
+// (título + escena + frase + respuesta + pistas caben en una pantalla)
+function ajustarTamano() {
+  const bloque = $('escena-bloque'), area = document.querySelector('.content-area');
+  bloque.style.width = '100%';                         // ancho máximo disponible
+  const anchoMax = bloque.clientWidth;
+  const otros = area.offsetHeight - viewport.offsetHeight;   // todo lo que no es la escena
+  const altoMax = Math.max(200, window.innerHeight - otros - 12);
+  bloque.style.width = Math.floor(Math.min(anchoMax, altoMax * ratioImg)) + 'px';
+  aplicarZoom();
+}
+window.addEventListener('resize', ajustarTamano);
+window.addEventListener('orientationchange', ajustarTamano);
 
 const urlDe = nombre => CONFIG.carpeta + CONFIG.prefijo + nombre + CONFIG.ext;
 
@@ -511,7 +527,9 @@ function prepararEscena() {
     stage.insertBefore(el, layerFront);      // orden: Back < letras < Front
     letterEls[l] = el;
   });
+  ratioImg = layerFront.naturalWidth / layerFront.naturalHeight;
   viewport.style.aspectRatio = layerFront.naturalWidth + ' / ' + layerFront.naturalHeight;
+  ajustarTamano();
   layerFront.style.transition = 'none';
   overlayMsg.textContent = '';
   btnEmpezar.hidden = false;
@@ -588,6 +606,7 @@ function aplicarEstado() {
 btnEmpezar.addEventListener('click', () => {
   overlay.classList.add('oculto');
   iniciada = true;
+  document.querySelector('.content-area').scrollIntoView({ behavior: 'smooth', block: 'start' });  // encuadra la escena
   esperar();
   aplicarEstado();
 });
