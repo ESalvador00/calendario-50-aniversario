@@ -20,7 +20,40 @@
     .day-of-week{font-size:.85rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:1rem;}
     h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,9vw,7rem);font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,var(--gold-dark) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem;}
     .month-label{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3.5vw,2.4rem);font-weight:400;font-style:italic;color:rgba(250,246,238,.45);margin-bottom:2.5rem;}
-    .content-area{width:100%;border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:2.5rem;min-height:220px;background:rgba(255,255,255,.02);color:rgba(250,246,238,.4);font-size:1rem;font-style:italic;text-align:center;display:flex;align-items:center;justify-content:center;}
+
+    /* ── Área de contenido ── */
+    .content-area{width:100%;border:1px solid rgba(201,168,76,.15);border-radius:4px;padding:2rem;background:rgba(255,255,255,.02);display:flex;flex-direction:column;align-items:center;gap:1.8rem;}
+
+    /* ── Imagen del reto ── */
+    .reto-img-wrap{width:100%;cursor:zoom-in;border-radius:3px;overflow:hidden;border:1px solid rgba(201,168,76,.12);transition:border-color .2s;}
+    .reto-img-wrap:hover{border-color:rgba(201,168,76,.4);}
+    .reto-img-wrap img{display:block;width:100%;height:auto;transition:transform .2s;}
+    .foto-titulo{font-family:'Playfair Display',serif;font-size:.8rem;font-weight:400;font-style:italic;color:rgba(201,168,76,.7);letter-spacing:.06em;text-align:right;width:100%;margin-bottom:0;}
+
+    /* ── Código secreto ── */
+    .codigo-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:.9rem;}
+    .codigo-label{font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,168,76,.55);}
+    .codigo-row{display:flex;gap:.6rem;width:100%;max-width:340px;align-items:center;}
+    .lock-icon{font-size:1.4rem;flex-shrink:0;opacity:.6;}
+    .codigo-input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.25);border-radius:2px;color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.2em;text-align:center;padding:.55rem .8rem;outline:none;transition:border-color .2s;}
+    .codigo-input:focus{border-color:rgba(201,168,76,.6);}
+    .codigo-input.error{border-color:rgba(255,90,90,.5);animation:shake .3s ease;}
+    .codigo-input.ok{border-color:rgba(80,200,120,.6);}
+    @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+    .btn-validar{padding:.55rem 1.4rem;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.35);border-radius:2px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap;}
+    .btn-validar:hover{background:rgba(201,168,76,.2);border-color:var(--gold);}
+
+    /* ── Bolitas de pistas ── */
+    .pistas-wrap{display:flex;gap:.7rem;align-items:center;justify-content:center;flex-wrap:nowrap;}
+    .pista-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;letter-spacing:0;cursor:default;border:2px solid transparent;transition:all .25s;user-select:none;font-family:'Cormorant Garamond',serif;}
+    .pista-dot.rojo  {background:rgba(180,50,50,.25); border-color:rgba(180,50,50,.4); color:rgba(255,120,120,.5);}
+    .pista-dot.ambar {background:rgba(220,160,40,.2);  border-color:rgba(220,160,40,.7); color:rgba(240,190,80,.9); cursor:pointer; animation:pulse-ambar 1.5s ease-in-out infinite;}
+    .pista-dot.verde {background:rgba(50,180,100,.2);  border-color:rgba(50,180,100,.6); color:rgba(80,220,130,.9); cursor:pointer;}
+    .pista-dot.ambar:hover{background:rgba(220,160,40,.35);}
+    .pista-dot.verde:hover{background:rgba(50,180,100,.35);}
+    @keyframes pulse-ambar{0%,100%{box-shadow:0 0 0 0 rgba(220,160,40,.4);}50%{box-shadow:0 0 0 5px rgba(220,160,40,.0);}}
+
+    /* ── Nav ── */
     .day-nav{display:flex;justify-content:space-between;align-items:center;padding-top:2.5rem;border-top:1px solid rgba(201,168,76,.1);margin-top:2.5rem;}
     .nav-btn{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.5);text-decoration:none;padding:.6rem 1.2rem;border:1px solid rgba(201,168,76,.18);border-radius:2px;transition:all .2s;}
     .nav-btn:hover{color:var(--gold-light);border-color:rgba(201,168,76,.5);background:rgba(201,168,76,.05);}
@@ -28,7 +61,8 @@
     .year-badge{font-size:.7rem;letter-spacing:.3em;color:rgba(201,168,76,.25);text-transform:uppercase;}
     .back-link{display:block;text-align:center;margin-top:2rem;color:rgba(201,168,76,.35);font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;transition:color .2s;}
     .back-link:hover{color:var(--gold);}
-    /* Botones fav y done */
+
+    /* ── Action btns ── */
     .action-btns{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:center;gap:.2rem;}
     .icon-btn{background:none;border:none;cursor:pointer;font-size:2rem;line-height:1;transition:color .2s,transform .2s;padding:.2rem;}
     .icon-btn:hover{transform:scale(1.2);}
@@ -38,7 +72,8 @@
     .done-btn{color:var(--gold);opacity:0.6;}
     .done-btn.active{color:var(--gold);opacity:1;}
     .done-btn.active:hover{color:var(--gold-light);opacity:1;}
-    /* Popup */
+
+    /* ── Popups ── */
     .popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;align-items:center;justify-content:center;}
     .popup-overlay.visible{display:flex;}
     .popup-box{background:var(--dark);border:1px solid rgba(201,168,76,.35);border-radius:6px;padding:3rem 2.5rem;max-width:420px;width:90%;text-align:center;box-shadow:0 0 60px rgba(0,0,0,.8);}
@@ -47,16 +82,40 @@
     .popup-msg{font-size:1rem;font-style:italic;color:rgba(250,246,238,.6);line-height:1.7;margin-bottom:2rem;}
     .popup-btn{display:inline-block;padding:.7rem 2rem;border:1px solid rgba(201,168,76,.4);border-radius:2px;color:var(--gold);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;background:none;transition:all .2s;}
     .popup-btn:hover{background:rgba(201,168,76,.1);border-color:var(--gold);}
+
+    /* ── Mobile ── */
     @media(max-width:600px){
       .wrap{padding:1rem 1rem 2rem;}
       .day-hero{padding:1rem 0 1rem;}
       h1{font-size:clamp(2rem,14vw,4rem);}
       .month-label{font-size:clamp(1rem,4vw,1.6rem);margin-bottom:1rem;}
-      .content-area{padding:1.2rem;min-height:120px;}
+      .content-area{padding:1rem;gap:1rem;}
+      .reto-img{max-height:38vh;width:auto;max-width:100%;object-fit:contain;}
+      .pistas-wrap{gap:.4rem;}
+      .pista-dot{width:24px;height:24px;font-size:.7rem;}
+      .codigo-row{max-width:100%;}
       .day-nav{margin-top:1rem;padding-top:1rem;}
       .ornament-line-h{margin-bottom:1rem;}
     }
-</style>
+
+    /* ── Escena "No pestañees" ── */
+    .escena-wrap{position:relative;width:100%;}
+    .escena-viewport{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid rgba(201,168,76,.12);border-radius:3px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;}
+    .escena-stage{position:absolute;inset:0;transform-origin:0 0;will-change:transform;}
+    .capa{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;}
+    .capa.letra{opacity:0;}
+    .escena-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;background:rgba(10,8,6,.6);border-radius:3px;}
+    .escena-overlay.oculto{display:none;}
+    .btn-empezar{padding:.8rem 2.4rem;background:rgba(201,168,76,.12);border:1px solid var(--gold);border-radius:2px;color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+    .btn-empezar:hover{background:rgba(201,168,76,.25);}
+    .btn-empezar[hidden]{display:none;}
+    .overlay-msg{font-size:.9rem;font-style:italic;color:rgba(250,246,238,.6);}
+    .zoom-ctrl{position:absolute;right:.6rem;bottom:.6rem;z-index:6;display:flex;gap:.4rem;}
+    .zoom-btn{width:34px;height:34px;border-radius:50%;background:rgba(26,20,16,.75);border:1px solid rgba(201,168,76,.4);color:var(--gold-light);font-size:1.2rem;line-height:1;cursor:pointer;transition:background .2s;}
+    .zoom-btn:hover{background:rgba(201,168,76,.25);}
+    .pausa-badge{display:none;position:absolute;left:.6rem;bottom:.6rem;z-index:6;padding:.3rem .7rem;background:rgba(26,20,16,.8);border:1px solid rgba(201,168,76,.4);border-radius:2px;font-size:.75rem;letter-spacing:.1em;color:var(--gold-light);pointer-events:none;}
+    .pausa-badge.visible{display:block;}
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -71,10 +130,51 @@
     <p class="day-of-week">Sábado</p>
     <h1>1</h1>
     <p class="month-label">de Julio</p>
+
     <div class="content-area">
-      <p>Espacio reservado para el contenido de este día</p>
+      <!-- Escena animada "No pestañees" -->
+      <div style="width:100%;display:flex;flex-direction:column;">
+        <p class="foto-titulo">10 de mayo de 2025</p>
+        <div class="escena-wrap">
+          <div class="escena-viewport" id="escena-viewport">
+            <div class="escena-stage" id="escena-stage">
+              <img class="capa" id="capa-back"  alt="" draggable="false"/>
+              <!-- las capas de letras se insertan aquí por JS -->
+              <img class="capa" id="capa-front" alt="Ventana" draggable="false"/>
+            </div>
+          </div>
+          <div class="escena-overlay" id="escena-overlay">
+            <button class="btn-empezar" id="btn-empezar" hidden>Empezar</button>
+            <p class="overlay-msg" id="overlay-msg">Cargando…</p>
+          </div>
+          <div class="pausa-badge" id="pausa-badge">⏸ Pausado · toca para continuar</div>
+          <div class="zoom-ctrl">
+            <button class="zoom-btn" id="zoom-out" title="Alejar" aria-label="Alejar">−</button>
+            <button class="zoom-btn" id="zoom-in"  title="Acercar" aria-label="Acercar">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Código secreto -->
+      <div class="codigo-wrap">
+        <p class="codigo-label">No pestañees: descubre el detalle y adivina el personaje histórico</p>
+        <div class="codigo-row">
+          <span class="lock-icon">🔒</span>
+          <input type="text" class="codigo-input" id="codigo-input" placeholder="· · · · · · · ·" maxlength="30" autocomplete="off"/>
+          <button class="btn-validar" id="btn-validar">Validar</button>
+        </div>
+        <!-- Bolitas de pistas -->
+        <div class="pistas-wrap">
+          <div class="pista-dot ambar" id="pista-1" title="Pista 1">1</div>
+          <div class="pista-dot rojo"  id="pista-2" title="Pista 2">2</div>
+          <div class="pista-dot rojo"  id="pista-3" title="Pista 3">3</div>
+          <div class="pista-dot rojo"  id="pista-4" title="Pista 4">4</div>
+          <div class="pista-dot rojo"  id="pista-5" title="Pista 5">5</div>
+        </div>
+      </div>
     </div>
   </div>
+
   <nav class="day-nav">
     <a class="nav-btn" href="2028-06-30.html">&#8592; 30 de Junio</a>
     <span class="year-badge">50 Aniversario · 2028</span>
@@ -83,6 +183,7 @@
   <a class="back-link" href="../index.html">&#8592; Volver al Calendario</a>
 </div>
 
+<!-- Popup: día futuro -->
 <div class="popup-overlay" id="popup">
   <div class="popup-box">
     <div class="popup-icon">🎁</div>
@@ -92,7 +193,27 @@
   </div>
 </div>
 
-<!-- Popup estrella bloqueada -->
+<!-- Popup: código incorrecto -->
+<div class="popup-overlay" id="popup-error">
+  <div class="popup-box">
+    <div class="popup-icon">🔍</div>
+    <p class="popup-title">¡Casi lo tienes!</p>
+    <p class="popup-msg">Esa no es la respuesta correcta...<br>Fíjate bien y vuelve a intentarlo. 💪</p>
+    <button class="popup-btn" id="error-close">Intentarlo de nuevo</button>
+  </div>
+</div>
+
+<!-- Popup: pista -->
+<div class="popup-overlay" id="popup-pista">
+  <div class="popup-box">
+    <div class="popup-icon">💡</div>
+    <p class="popup-title" id="pista-titulo">Pista</p>
+    <p class="popup-msg" id="pista-texto">La pista aparecerá aquí.</p>
+    <button class="popup-btn" id="pista-close">Entendido</button>
+  </div>
+</div>
+
+<!-- Popup: estrella bloqueada -->
 <div class="popup-overlay" id="popup-star-blocked">
   <div class="popup-box">
     <div class="popup-icon">🏆</div>
@@ -102,7 +223,7 @@
   </div>
 </div>
 
-<!-- Popup recompensa del día -->
+<!-- Popup: recompensa -->
 <div class="popup-overlay" id="popup-star-reward">
   <div class="popup-box">
     <div class="popup-icon">🎁</div>
@@ -113,19 +234,18 @@
 </div>
 
 <script>
-const PREVIEW_KEY  = 'cal_preview';
-const isPreview    = localStorage.getItem(PREVIEW_KEY) === '1';
-const today        = new Date(); today.setHours(0,0,0,0);
-const thisDate     = new Date('2028-07-01'); thisDate.setHours(0,0,0,0);
-const nextDateStr  = '2028-07-02';
-const popup        = document.getElementById('popup');
+const PREVIEW_KEY = 'cal_preview';
+const isPreview   = localStorage.getItem(PREVIEW_KEY) === '1';
+const today       = new Date(); today.setHours(0,0,0,0);
+const thisDate    = new Date('2028-07-01'); thisDate.setHours(0,0,0,0);
+const nextDateStr = '2028-07-02';
+const popup       = document.getElementById('popup');
 
 if (!isPreview && thisDate > today) {
   document.querySelector('.day-hero').style.filter = 'blur(4px)';
   document.querySelector('.day-nav').style.visibility = 'hidden';
   popup.classList.add('visible');
 }
-
 if (!isPreview && nextDateStr) {
   const nextDate = new Date(nextDateStr); nextDate.setHours(0,0,0,0);
   if (nextDate > today) {
@@ -133,10 +253,9 @@ if (!isPreview && nextDateStr) {
     if (nextBtn) nextBtn.addEventListener('click', e => { e.preventDefault(); popup.classList.add('visible'); });
   }
 }
-
 popup.addEventListener('click', e => { if (e.target === popup) window.location.href = '../index.html'; });
 
-// ── Favourite ──────────────────────────────────────────────
+// ── Favourites ─────────────────────────────────────────────
 const FAV_KEY = 'fav_2028-07-01';
 const favBtn  = document.getElementById('fav-btn');
 function updateFav() {
@@ -152,26 +271,21 @@ favBtn.addEventListener('click', () => {
 });
 updateFav();
 
-// ── Done (actividad completada) ────────────────────────────
-const DONE_KEY = 'done_2028-07-01';
-const doneBtn  = document.getElementById('done-btn');
+// ── Done ───────────────────────────────────────────────────
+const DONE_KEY         = 'done_2028-07-01';
+const doneBtn          = document.getElementById('done-btn');
 const popupStarBlocked = document.getElementById('popup-star-blocked');
 const popupStarReward  = document.getElementById('popup-star-reward');
 
-document.getElementById('star-blocked-close').addEventListener('click', () => {
-  popupStarBlocked.classList.remove('visible');
-});
-popupStarBlocked.addEventListener('click', e => {
-  if (e.target === popupStarBlocked) popupStarBlocked.classList.remove('visible');
-});
+document.getElementById('star-blocked-close').addEventListener('click', () => popupStarBlocked.classList.remove('visible'));
+popupStarBlocked.addEventListener('click', e => { if (e.target === popupStarBlocked) popupStarBlocked.classList.remove('visible'); });
+document.getElementById('star-reward-close').addEventListener('click', () => popupStarReward.classList.remove('visible'));
+popupStarReward.addEventListener('click', e => { if (e.target === popupStarReward) popupStarReward.classList.remove('visible'); });
 
-document.getElementById('star-reward-close').addEventListener('click', () => {
-  popupStarReward.classList.remove('visible');
-});
-popupStarReward.addEventListener('click', e => {
-  if (e.target === popupStarReward) popupStarReward.classList.remove('visible');
-});
-
+function markDone() {
+  localStorage.setItem(DONE_KEY, '1');
+  updateDone();
+}
 function updateDone() {
   const on = localStorage.getItem(DONE_KEY) === '1';
   doneBtn.textContent = on ? '★' : '☆';
@@ -181,19 +295,348 @@ function updateDone() {
 doneBtn.addEventListener('click', () => {
   const on = localStorage.getItem(DONE_KEY) === '1';
   if (on) {
-    // Already done → show reward
     popupStarReward.classList.add('visible');
   } else {
-    // Not done → only allowed in preview mode
-    if (isPreview) {
-      localStorage.setItem(DONE_KEY, '1');
-      updateDone();
-    } else {
-      popupStarBlocked.classList.add('visible');
-    }
+    if (isPreview) { markDone(); } else { popupStarBlocked.classList.add('visible'); }
   }
 });
 updateDone();
+
+// ── Código secreto ─────────────────────────────────────────
+const RESPUESTAS_OK = ['TESLA', 'NIKOLA TESLA', 'NIKOLA', 'NICOLA TESLA', 'NICOLAS TESLA'];
+const codigoInput   = document.getElementById('codigo-input');
+const popupError    = document.getElementById('popup-error');
+
+document.getElementById('btn-validar').addEventListener('click', validar);
+codigoInput.addEventListener('keydown', e => { if (e.key === 'Enter') validar(); });
+
+function normalize(str) {
+  const ARTICULOS = /\b(de|del|el|la|los|las|un|una|unos|unas|al|en|y|e|o|u|a)\b/gi;
+  return str.trim()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\w\s]/g, '')
+    .replace(ARTICULOS, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+}
+
+function levenshtein(a, b) {
+  const dp = Array.from({length: a.length + 1}, (_, i) =>
+    Array.from({length: b.length + 1}, (_, j) => i === 0 ? j : j === 0 ? i : 0)
+  );
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      dp[i][j] = a[i-1] === b[j-1]
+        ? dp[i-1][j-1]
+        : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+  return dp[a.length][b.length];
+}
+
+const TOLERANCIA = 1;
+const RESPUESTAS_NORM = RESPUESTAS_OK.map(normalize);
+
+function validar() {
+  const val = normalize(codigoInput.value);
+  const ok  = val.length > 0 && RESPUESTAS_NORM.some(r => levenshtein(val, r) <= TOLERANCIA);
+  if (ok) {
+    codigoInput.classList.add('ok');
+    markDone();
+    setTimeout(() => popupStarReward.classList.add('visible'), 400);
+  } else {
+    codigoInput.classList.remove('ok');
+    codigoInput.classList.add('error');
+    setTimeout(() => codigoInput.classList.remove('error'), 400);
+    popupError.classList.add('visible');
+  }
+}
+
+document.getElementById('error-close').addEventListener('click', () => {
+  popupError.classList.remove('visible');
+  codigoInput.value = '';
+  codigoInput.focus();
+});
+popupError.addEventListener('click', e => {
+  if (e.target === popupError) { popupError.classList.remove('visible'); codigoInput.value = ''; }
+});
+
+// ── Bolitas de pistas ──────────────────────────────────────
+const PISTAS = [
+  'PDTE — Pista 1 (provisional)',
+  'PDTE — Pista 2 (provisional)',
+  'PDTE — Pista 3 (provisional)',
+  'PDTE — Pista 4 (provisional)',
+  'PDTE — Pista 5 (provisional)',
+];
+
+const dotIds      = ['pista-1','pista-2','pista-3','pista-4','pista-5'];
+let pistaEstado   = [1, 0, 0, 0, 0];
+let pistaCallback = null;
+const popupPista  = document.getElementById('popup-pista');
+
+function renderDots() {
+  dotIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.className = 'pista-dot ' + ['rojo','ambar','verde'][pistaEstado[i]];
+  });
+}
+
+function cerrarPista() {
+  popupPista.classList.remove('visible');
+  if (pistaCallback) { pistaCallback(); pistaCallback = null; }
+}
+
+document.getElementById('pista-close').addEventListener('click', cerrarPista);
+popupPista.addEventListener('click', e => { if (e.target === popupPista) cerrarPista(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && popupPista.classList.contains('visible')) cerrarPista();
+});
+
+dotIds.forEach((id, i) => {
+  document.getElementById(id).addEventListener('click', () => {
+    if (pistaEstado[i] === 0) return;
+    document.getElementById('pista-texto').textContent = PISTAS[i];
+    document.getElementById('pista-titulo').textContent = `Pista ${i + 1}`;
+    popupPista.classList.add('visible');
+    pistaCallback = () => {
+      const eraAmbar = pistaEstado[i] === 1;
+      pistaEstado[i] = 2;
+      if (eraAmbar && i + 1 < dotIds.length) pistaEstado[i + 1] = 1;
+      renderDots();
+    };
+  });
+});
+
+renderDots();
+
+// ══════════════════════════════════════════════════════════════
+//  ESCENA "NO PESTAÑEES"
+//  Todo lo configurable está en CONFIG (orden, tiempos, efectos).
+// ══════════════════════════════════════════════════════════════
+const CONFIG = {
+  // ── Archivos (WebP, misma resolución y proporción) ──
+  carpeta:   '../media/',
+  prefijo:   'Nieves_20250510_',
+  ext:       '.webp',
+  capaFront: 'Front',            // ventana, siempre encima (cristal transparente)
+  capaBack:  'Back',             // bosque oscuro (estado normal)
+  // ── Orden de las letras (cada una = un rayo). Se repite en bucle. ──
+  secuencia: ['T', 'E', 'S', 'L', 'A'],   // archivo: Nieves_20250510_<letra>.webp
+  // ── Tiempos ──
+  espera:    6,                  // s en Back entre rayos
+  variacion: 2,                  // ± s aleatorios sobre la espera
+  // Rayo: duraciones en ms alternando [visible, apagado, visible, ...].
+  // Debe acabar en visible. Letra visible = 100 + 150 = 250 ms; parpadeo 60 ms.
+  // Para un rayo sin parpadeo: [250]
+  rayo:      [100, 60, 150],
+  fundidoSalida: 150,            // ms de fundido de la letra al volver a Back
+  // ── Efecto de luz sobre Front ──
+  frontBrillo: 1.3,              // brightness durante el rayo (1 = sin efecto)
+  frontSube:   60,               // ms que tarda en subir el brillo (rápido)
+  frontBaja:   350,              // ms que tarda en bajar (más lento)
+  // ── Zoom ──
+  zoomMin: 1, zoomMax: 4, zoomPaso: 1.25, zoomRueda: 1.15,
+};
+
+/**
+ * Se llama en CADA rayo, justo cuando aparece la letra.
+ * Aquí se conectará más adelante el sonido del trueno.
+ * @param {number} indice  número de rayo desde el inicio (0, 1, 2, ...)
+ * @param {string} letra   letra del rayo ('T','E','S','L','A')
+ */
+function onFlash(indice, letra) {
+  // TODO: sonido del trueno
+}
+
+const $ = id => document.getElementById(id);
+const viewport  = $('escena-viewport');
+const stage     = $('escena-stage');
+const layerBack = $('capa-back');
+const layerFront= $('capa-front');
+const overlay   = $('escena-overlay');
+const overlayMsg= $('overlay-msg');
+const btnEmpezar= $('btn-empezar');
+const badgePausa= $('pausa-badge');
+const letterEls = {};
+
+const urlDe = nombre => CONFIG.carpeta + CONFIG.prefijo + nombre + CONFIG.ext;
+
+// ── Precarga ───────────────────────────────────────────────
+const nombresImg = [CONFIG.capaFront, CONFIG.capaBack, ...new Set(CONFIG.secuencia)];
+let cargadas = 0;
+Promise.all(nombresImg.map(n => new Promise((res, rej) => {
+  const im = new Image();
+  im.onload = () => {
+    (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => {
+      cargadas++;
+      overlayMsg.textContent = `Cargando… ${cargadas}/${nombresImg.length}`;
+      res(im);
+    });
+  };
+  im.onerror = () => rej(n);
+  im.src = urlDe(n);
+}))).then(prepararEscena).catch(n => {
+  overlayMsg.textContent = 'No se pudo cargar la imagen: ' + urlDe(n);
+});
+
+function prepararEscena() {
+  layerBack.src  = urlDe(CONFIG.capaBack);
+  layerFront.src = urlDe(CONFIG.capaFront);
+  new Set(CONFIG.secuencia).forEach(l => {
+    const el = new Image();
+    el.className = 'capa letra';
+    el.alt = '';
+    el.draggable = false;
+    el.src = urlDe(l);
+    stage.insertBefore(el, layerFront);      // orden: Back < letras < Front
+    letterEls[l] = el;
+  });
+  viewport.style.aspectRatio = layerFront.naturalWidth + ' / ' + layerFront.naturalHeight;
+  layerFront.style.transition = 'none';
+  overlayMsg.textContent = '';
+  btnEmpezar.hidden = false;
+  aplicarZoom();
+}
+
+// ── Temporizador pausable (un único temporizador activo) ──
+let timer = null, pendiente = null, restante = 0, inicioT = 0;
+function programar(ms, fn) {
+  pendiente = fn; restante = ms; inicioT = performance.now();
+  timer = setTimeout(disparar, ms);
+}
+function disparar() { const f = pendiente; pendiente = null; timer = null; f(); }
+function pausarTimer() {
+  if (timer === null) return;
+  clearTimeout(timer); timer = null;
+  restante = Math.max(0, restante - (performance.now() - inicioT));
+}
+function reanudarTimer() {
+  if (pendiente && timer === null) { inicioT = performance.now(); timer = setTimeout(disparar, restante); }
+}
+
+// ── Efectos ────────────────────────────────────────────────
+function setLetra(el, visible, fundidoMs) {
+  el.style.transition = fundidoMs ? `opacity ${fundidoMs}ms linear` : 'none';
+  el.style.opacity = visible ? '1' : '0';
+}
+function setFront(luz) {
+  layerFront.style.transition = `filter ${luz ? CONFIG.frontSube : CONFIG.frontBaja}ms ${luz ? 'ease-out' : 'ease-in'}`;
+  layerFront.style.filter = luz ? `brightness(${CONFIG.frontBrillo})` : 'brightness(1)';
+}
+
+// ── Secuencia: Back (espera) → rayo con letra → Back → ... ──
+let indiceRayo = 0;
+function esperar() {
+  const s = CONFIG.espera + (Math.random() * 2 - 1) * CONFIG.variacion;
+  programar(Math.max(0, s * 1000), lanzarRayo);
+}
+function lanzarRayo() {
+  const letra = CONFIG.secuencia[indiceRayo % CONFIG.secuencia.length];
+  onFlash(indiceRayo, letra);
+  faseRayo(letterEls[letra], 0);
+}
+function faseRayo(el, k) {
+  const visible = k % 2 === 0;
+  setLetra(el, visible, 0);          // aparece / se apaga de golpe
+  setFront(visible);
+  if (k < CONFIG.rayo.length - 1) {
+    programar(CONFIG.rayo[k], () => faseRayo(el, k + 1));
+  } else {
+    programar(CONFIG.rayo[k], () => {
+      setLetra(el, false, CONFIG.fundidoSalida);   // fundido de salida
+      setFront(false);
+      indiceRayo++;
+      esperar();
+    });
+  }
+}
+
+// ── Inicio / pausa ─────────────────────────────────────────
+let iniciada = false, pausaUsuario = false, pausaOculta = false;
+function aplicarEstado() {
+  const corre = iniciada && !pausaUsuario && !pausaOculta;
+  corre ? reanudarTimer() : pausarTimer();
+  badgePausa.classList.toggle('visible', iniciada && pausaUsuario);
+}
+btnEmpezar.addEventListener('click', () => {
+  overlay.classList.add('oculto');
+  iniciada = true;
+  esperar();
+  aplicarEstado();
+});
+document.addEventListener('visibilitychange', () => {
+  pausaOculta = document.hidden;
+  aplicarEstado();
+});
+
+// ── Zoom (sobre el contenedor: todas las capas escalan juntas) ──
+let esc = 1, tx = 0, ty = 0;
+function aplicarZoom() {
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  tx = Math.min(0, Math.max(w - w * esc, tx));
+  ty = Math.min(0, Math.max(h - h * esc, ty));
+  stage.style.transform = `translate(${tx}px, ${ty}px) scale(${esc})`;
+  viewport.style.cursor = esc > 1 ? 'grab' : 'pointer';
+}
+function zoomEn(nuevo, cx, cy) {
+  nuevo = Math.min(CONFIG.zoomMax, Math.max(CONFIG.zoomMin, nuevo));
+  tx = cx - (cx - tx) * (nuevo / esc);
+  ty = cy - (cy - ty) * (nuevo / esc);
+  esc = nuevo;
+  aplicarZoom();
+}
+function centro() { return [viewport.clientWidth / 2, viewport.clientHeight / 2]; }
+$('zoom-in').addEventListener('click',  () => zoomEn(esc * CONFIG.zoomPaso, ...centro()));
+$('zoom-out').addEventListener('click', () => zoomEn(esc / CONFIG.zoomPaso, ...centro()));
+window.addEventListener('resize', aplicarZoom);
+
+viewport.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = viewport.getBoundingClientRect();
+  zoomEn(e.deltaY < 0 ? esc * CONFIG.zoomRueda : esc / CONFIG.zoomRueda, e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+
+// Punteros: clic = pausa/reanuda · arrastre = mover (con zoom) · dos dedos = pellizco
+const punteros = new Map();
+let movido = false, inicioX = 0, inicioY = 0, distPrev = 0;
+const distancia = () => { const [a, b] = [...punteros.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+
+viewport.addEventListener('pointerdown', e => {
+  viewport.setPointerCapture(e.pointerId);
+  punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (punteros.size === 1) { movido = false; inicioX = e.clientX; inicioY = e.clientY; }
+  else { movido = true; distPrev = distancia(); }
+});
+viewport.addEventListener('pointermove', e => {
+  const p = punteros.get(e.pointerId);
+  if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  p.x = e.clientX; p.y = e.clientY;
+  if (punteros.size === 2) {
+    const d = distancia();
+    if (distPrev) {
+      const r = viewport.getBoundingClientRect();
+      const [a, b] = [...punteros.values()];
+      zoomEn(esc * d / distPrev, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+    }
+    distPrev = d;
+  } else if (punteros.size === 1) {
+    if (Math.hypot(e.clientX - inicioX, e.clientY - inicioY) > 5) movido = true;
+    if (esc > 1 && movido) { tx += dx; ty += dy; aplicarZoom(); }
+  }
+});
+function soltar(e, cancelado) {
+  if (!punteros.has(e.pointerId)) return;
+  const eraUnico = punteros.size === 1;
+  punteros.delete(e.pointerId);
+  distPrev = 0;
+  if (eraUnico && !movido && !cancelado && iniciada) {
+    pausaUsuario = !pausaUsuario;      // clic/toque limpio → pausa o reanuda
+    aplicarEstado();
+  }
+}
+viewport.addEventListener('pointerup',     e => soltar(e, false));
+viewport.addEventListener('pointercancel', e => soltar(e, true));
 </script>
 </body>
 </html>
